@@ -6,6 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/ToastContext";
 import { MoiTransaction, Event } from "@/types";
+import { uploadReceiptImage, sendSmsReceipt } from "@/lib/dynamodb";
 
 interface ReceiptModalProps {
   transaction: MoiTransaction;
@@ -38,10 +39,34 @@ export function ReceiptModal({ transaction, event, isOpen, onClose }: ReceiptMod
     if (!cardRef.current) return;
     try {
       const dataUrl = await toPng(cardRef.current, { cacheBust: true, pixelRatio: 2 });
+      // Download to device (always works, regardless of AWS)
       const a = document.createElement("a");
       a.href = dataUrl;
       a.download = `Receipt-${transaction.id}.png`;
       a.click();
+      // Fire-and-forget: upload to S3 and send SMS (non-blocking)
+      void (async () => {
+        try {
+          const s3Url = await uploadReceiptImage(
+            dataUrl,
+            transaction.id,
+            transaction.eventId
+          );
+          if (transaction.phoneNumber) {
+            await sendSmsReceipt({
+              phoneNumber: transaction.phoneNumber,
+              guestName: transaction.guestName,
+              amount: transaction.amount,
+              receiptId: transaction.id,
+              s3ReceiptUrl: s3Url,
+              groomName: event.groomName,
+              brideName: event.brideName,
+            });
+          }
+        } catch {
+          // Silent — never disrupt the download flow
+        }
+      })();
     } catch {
       showToast("Download failed. Please try again.", "error");
     }

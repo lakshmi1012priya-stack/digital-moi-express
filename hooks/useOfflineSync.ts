@@ -4,7 +4,7 @@ import {
   getPendingTransactions,
   removePendingTransaction,
 } from "@/lib/offline";
-import { writeTransaction } from "@/lib/firestore";
+import { writeTransaction } from "@/lib/dynamodb";
 
 export function useOfflineSync() {
   const [isOnline, setIsOnline] = useState(true);
@@ -32,10 +32,8 @@ export function useOfflineSync() {
   }, [refreshPendingCount]);
 
   useEffect(() => {
-    // Only runs on client
     setIsOnline(navigator.onLine);
     refreshPendingCount();
-
     const handleOnline = async () => {
       setIsOnline(true);
       await syncPending();
@@ -43,7 +41,6 @@ export function useOfflineSync() {
     const handleOffline = () => {
       setIsOnline(false);
     };
-
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
     return () => {

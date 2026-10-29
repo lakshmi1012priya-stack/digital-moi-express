@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Event } from "@/types";
-import { getActiveEvent } from "@/lib/firestore";
+import type { Event } from "@/types";
+import { getActiveEvent } from "@/lib/dynamodb";
 
 const EVENT_ID =
   process.env.NEXT_PUBLIC_ACTIVE_EVENT_ID ?? "wedding-2026-10-28";

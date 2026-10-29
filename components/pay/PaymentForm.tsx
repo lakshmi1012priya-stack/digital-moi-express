@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/ToastContext";
 import { validatePaymentForm } from "@/lib/validations";
 import { generateReceiptId, normalizeGuestName } from "@/lib/receipt";
-import { writeTransaction } from "@/lib/firestore";
+import { writeTransaction } from "@/lib/dynamodb";
 import { savePendingTransaction, isLocalStorageAvailable } from "@/lib/offline";
 import { PaymentFormData, FormErrors, MoiTransaction, Recipient, PaymentMethod } from "@/types";
 

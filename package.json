@@ -9,7 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
+    "@aws-sdk/client-dynamodb": "^3.1159.0",
+    "@aws-sdk/client-s3": "^3.1159.0",
+    "@aws-sdk/client-sns": "^3.1159.0",
+    "@aws-sdk/lib-dynamodb": "^3.1159.0",
+    "@aws-sdk/s3-request-presigner": "^3.1159.0",
     "fuse.js": "^7.1.0",
     "html-to-image": "^1.11.11",
     "lucide-react": "^0.525.0",

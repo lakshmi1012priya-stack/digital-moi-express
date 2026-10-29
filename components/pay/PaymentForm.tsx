@@ -86,9 +86,9 @@ export function PaymentForm({ eventId, onSuccess, onAmountChange }: PaymentFormP
   };
 
   const recipients: { value: Recipient; label: string }[] = [
-    { value: "BOTH", label: "Both" },
-    { value: "GROOM", label: "Groom" },
-    { value: "BRIDE", label: "Bride" },
+    { value: "BOTH", label: "💝 Both" },
+    { value: "GROOM", label: "🎊 Groom" },
+    { value: "BRIDE", label: "💍 Bride" },
   ];
 
   const paymentMethods: { value: PaymentMethod; label: string }[] = [
@@ -148,17 +148,18 @@ export function PaymentForm({ eventId, onSuccess, onAmountChange }: PaymentFormP
       />
 
       <fieldset>
-        <legend className="text-sm font-medium text-gray-700 mb-2">
+        <legend className="text-sm font-medium text-gray-700 mb-1">
           Gift Allocated To <span className="text-red-500">*</span>
         </legend>
+        <p className="text-xs text-gray-400 mb-2">Choose who this gift is for</p>
         <div className="flex gap-3 flex-wrap">
           {recipients.map(r => (
             <label
               key={r.value}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg border cursor-pointer text-sm font-medium transition ${
+              className={`flex items-center gap-2 px-5 py-3 rounded-xl border-2 cursor-pointer text-base font-semibold transition ${
                 form.recipient === r.value
-                  ? "border-violet-600 bg-violet-50 text-violet-800"
-                  : "border-gray-200 text-gray-600 hover:border-violet-300"
+                  ? "bg-violet-600 border-violet-600 text-white"
+                  : "bg-white border-violet-200 text-gray-700 hover:border-violet-400"
               }`}
             >
               <input

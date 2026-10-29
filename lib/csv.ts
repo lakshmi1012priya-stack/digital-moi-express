@@ -4,6 +4,10 @@ function escapeCell(value: string): string {
   return `"${value.replace(/"/g, '""')}"`;
 }
 
+function titleCaseRecipient(r: string): string {
+  return r.charAt(0).toUpperCase() + r.slice(1).toLowerCase();
+}
+
 export function transactionsToCSV(transactions: MoiTransaction[]): string {
   const headers = [
     "Receipt ID",
@@ -19,7 +23,7 @@ export function transactionsToCSV(transactions: MoiTransaction[]): string {
     t.id,
     t.guestName,
     t.guestAddress,
-    t.recipient,
+    titleCaseRecipient(t.recipient),
     t.amount.toString(),
     t.paymentMethod,
     t.paymentStatus,

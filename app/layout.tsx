@@ -28,6 +28,8 @@ export default function RootLayout({
             </div>
             <div className="flex gap-1">
               <Link href="/pay" className="px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-violet-50 hover:text-violet-700 transition">Pay</Link>
+              <Link href="/bride" className="px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-rose-50 hover:text-rose-700 transition">💍 Bride</Link>
+              <Link href="/groom" className="px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-700 transition">🎊 Groom</Link>
               <Link href="/ledger" className="px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-violet-50 hover:text-violet-700 transition">Ledger</Link>
             </div>
           </nav>

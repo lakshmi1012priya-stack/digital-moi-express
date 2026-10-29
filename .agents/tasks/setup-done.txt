@@ -1,0 +1,22 @@
+Workspace setup completed successfully.
+
+## Packages installed
+- @aws-sdk/client-s3 ^3.1159.0
+- @aws-sdk/client-dynamodb ^3.1159.0
+- @aws-sdk/lib-dynamodb ^3.1159.0
+- @aws-sdk/client-sns ^3.1159.0
+- @aws-sdk/s3-request-presigner ^3.1159.0
+
+## Packages removed
+- firebase (uninstalled cleanly)
+
+## Directories created
+- lib/aws/
+- app/api/upload-receipt/
+- app/api/send-sms/
+- app/api/transactions/
+- app/api/events/[eventId]/
+- docs/
+- .agents/tasks/
+
+All package.json entries verified. Firebase is absent. AWS SDK v3 packages are listed under dependencies.

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "AWS Credentials Validator",
+      "trigger": "SessionStart",
+      "description": "Checks AWS credential status in .env.local at session start and reports demo vs live mode",
+      "action": {
+        "type": "command",
+        "command": "node -e \\\"const e=require('fs').readFileSync('c:\\\\\\\\Users\\\\\\\\laksh\\\\\\\\OneDrive\\\\\\\\Attachments\\\\\\\\Desktop\\\\\\\\digital_moi_express\\\\\\\\.env.local','utf8');const missing=[];if(!e.includes('AWS_ACCESS_KEY_ID=your')||e.match(/AWS_ACCESS_KEY_ID=(?!your)[A-Z0-9]{16,}/)){}else{missing.push('AWS_ACCESS_KEY_ID')};if(e.includes('AWS_SECRET_ACCESS_KEY=your-secret'))missing.push('AWS_SECRET_ACCESS_KEY');if(missing.length){console.log('DEMO MODE: AWS credentials not configured. App runs with mock data. Set real values in .env.local to activate: '+missing.join(', '))}else{console.log('AWS credentials configured — live mode active.')}\\\"",
+        "timeout": 10
+      }
+    }
+  ]
+}

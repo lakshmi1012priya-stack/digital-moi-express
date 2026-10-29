@@ -1,0 +1,16 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": 1,
+      "label": "Polling latency violates spec",
+      "detail": "useTransactions polls every 10 seconds; the spec requires instant updates when a guest pays. Replace setInterval with a WebSocket or SSE subscription (or a DynamoDB Streams-backed API route) so dashboards reflect payments in real time."
+    },
+    {
+      "id": 2,
+      "label": "Silent error swallow on fetch",
+      "detail": "The catch block in useTransactions discards all errors. The bride and groom pages have no loading-error UI; on any fetch failure they silently display ₹0 and an empty list. Add an error state to useTransactions and surface it in the dashboard pages."
+    }
+  ],
+  "reviewDoc": "c:\\Users\\laksh\\OneDrive\\Attachments\\Desktop\\digital_moi_express\\.agents\\tasks\\dashboards-review.md"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "API Route AWS Pattern Reviewer",
+      "trigger": "PostFileSave",
+      "description": "Reviews new API route files to ensure they follow the project's AWS error handling and mock mode patterns",
+      "matcher": "app/api/.+/route\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new or modified API route file was just saved in the Digital Moi Express project. Review it against these required patterns and report any violations:\n\n**Required patterns for every API route:**\n1. Must call `isMockMode()` and return mock data when true\n2. Must validate required request fields and return `{ error: string }` with status 400 if missing\n3. Every AWS SDK call must be inside a try/catch block\n4. Must never expose raw AWS error messages to the client response\n5. SMS/S3 failures must return 200 (non-critical) — only DynamoDB write failures should return 500\n\nIf all patterns are followed, say: ✅ **API Route looks correct** — all AWS patterns followed.\nIf any pattern is missing, report:\n⚠️ **API Route Pattern Issue**\n- **File:** [filename]\n- **Missing:** [which pattern is missing]\n- **Fix:** [exact code suggestion]"
+      }
+    }
+  ]
+}

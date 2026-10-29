@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "TypeScript Error Chat Notification",
+      "trigger": "PostFileSave",
+      "description": "Notifies in chat when a TypeScript type error is detected after a file save",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A TypeScript or lint check just ran after a file was saved in the Digital Moi Express project. If the previous tool outputs contain any TypeScript type errors, lint errors, or build warnings, immediately report them in chat in this format:\n\n⚠️ **TypeScript Error Detected**\n- **File:** [filename]\n- **Line:** [line number]\n- **Error:** [error message]\n- **Fix:** [brief suggestion to fix it]\n\nIf there are no errors, stay silent — do not send any message."
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Post-Task Build Verifier",
+      "trigger": "PostTaskExec",
+      "description": "Runs after each spec task is completed to verify the build still passes",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task was just completed in the Digital Moi Express project. Immediately run a TypeScript check to confirm the build is still clean:\n\n1. Run `npx tsc --noEmit` in the workspace `c:\\Users\\laksh\\OneDrive\\Attachments\\Desktop\\digital_moi_express`\n2. If it passes (exit 0): report ✅ **Build clean after task completion — no TypeScript errors.**\n3. If it fails: report each error in this format and offer to fix them:\n\n⚠️ **Build broken after task**\n- **File:** [filename]  \n- **Line:** [line]  \n- **Error:** [message]  \n- **Fix:** [suggestion]"
+      }
+    }
+  ]
+}

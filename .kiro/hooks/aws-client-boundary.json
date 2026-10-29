@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "AWS Client Boundary Guard",
+      "trigger": "PostFileSave",
+      "description": "Warns when AWS SDK is accidentally imported in client-side files",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file was just saved in the Digital Moi Express project. Check if the saved file path is inside `components/`, `hooks/`, or `lib/dynamodb.ts` (client-side code). If it is, and if the file content (visible in recent tool outputs) contains any import from `@aws-sdk/` packages, immediately report:\n\n⚠️ **AWS SDK Boundary Violation**\n- **File:** [filename]\n- **Problem:** AWS SDK imported in a client-side file — this will crash the browser bundle.\n- **Fix:** Move the AWS logic to `lib/aws/` and call it via a `/api/*` route handler instead. Never import `@aws-sdk/*` in components, hooks, or `lib/dynamodb.ts`.\n\nIf the file is inside `lib/aws/`, `app/api/`, or is a server-only file, stay silent — AWS imports are correct there.\nIf there are no AWS SDK imports in a client file, stay silent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ESLint on TypeScript Save",
+      "trigger": "PostFileSave",
+      "description": "Runs ESLint after every .ts/.tsx file save to catch lint errors immediately",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run lint --prefix \"c:\\Users\\laksh\\OneDrive\\Attachments\\Desktop\\digital_moi_express\" 2>&1",
+        "timeout": 30
+      }
+    }
+  ]
+}

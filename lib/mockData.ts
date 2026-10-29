@@ -1,4 +1,4 @@
-import { Event, MoiTransaction } from "@/types";
+import type { Event, MoiTransaction } from "@/types";
 
 export const MOCK_EVENT: Event = {
   id: "wedding-2026-10-28",
@@ -72,11 +72,16 @@ export const MOCK_TRANSACTIONS: MoiTransaction[] = [
 ];
 
 // In-memory store for demo mode writes
-export const mockTransactionStore: MoiTransaction[] = [...MOCK_TRANSACTIONS];
+export const mockTransactionStore: MoiTransaction[] = [];
 
 export function isMockMode(): boolean {
-  return (
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID === "your-project-id" ||
-    !process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-  );
+  // Server-side check
+  if (typeof window === "undefined") {
+    return (
+      !process.env.AWS_ACCESS_KEY_ID ||
+      process.env.AWS_ACCESS_KEY_ID === "your-access-key-id"
+    );
+  }
+  // Client-side: always use API routes (mock handled server-side)
+  return false;
 }
